@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-12-02T17:06:15.385Z",
+  "window_days": null,
+  "osm_since": null,
+  "bbox": [
+    35.02644,
+    -15.780556,
+    35.047994,
+    -15.763192
+  ],
+  "center": [
+    35.037217,
+    -15.771874
+  ],
+  "plan": {
+    "name": "Ndirande • E2E Mapping",
+    "url": "https://portal.hotosm.org/en/plan/f302da17-95ef-4e13-ba03-7b670e5d170f",
+    "tm": null,
+    "field_tm": null
+  },
+  "oam": [
+    {
+      "_id": "cea635c9-7682-4ed1-9896-0983eea4ec18",
+      "title": "Ndirande drone imagery",
+      "bbox": [
+        35.02644,
+        -15.780556,
+        35.047994,
+        -15.763192
+      ],
+      "tms": "https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/cea635c9-7682-4ed1-9896-0983eea4ec18/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&bidx=1&bidx=2&bidx=3"
+    }
+  ],
+  "chatmap": {
+    "infrastructure": {
+      "id": null,
+      "name": "Critical infrastructure",
+      "count": 0
+    },
+    "intersections": {
+      "id": null,
+      "name": "Intersections",
+      "count": 0
+    }
+  },
+  "osm": {
+    "count": 5498,
+    "buildings_count": 5292,
+    "roads_count": 148,
+    "pois_count": 65,
+    "created_count": 4583,
+    "top_users": [
+      {
+        "user": "Yanjanani Miston Banda",
+        "count": 634
+      },
+      {
+        "user": "Richard Ruh",
+        "count": 435
+      },
+      {
+        "user": "shekillah",
+        "count": 269
+      },
+      {
+        "user": "Tombrown96",
+        "count": 222
+      },
+      {
+        "user": "Fred Ntata",
+        "count": 173
+      }
+    ],
+    "extraction_boundary": "data/drone-aois.geojson"
+  },
+  "drone": {
+    "aoi_count": 11
+  }
+}
