@@ -1,146 +1,261 @@
-# Sanur E2E Mapping
+# Ndirande E2E Mapping Portal
 
-> **Archived (November 2026).** This project has ended and its data is no longer updated. The map shows OpenStreetMap data as of 2026-11-16.
+An interactive geospatial web mapping portal showcasing drone mapping,
+OpenStreetMap data and end-to-end mapping activities in **Ndirande
+informal settlement, Blantyre, Malawi**.
 
-### 🌏 Live map: <https://cgiovando.github.io/bali-sanur-e2e-map/>
+The portal brings together drone imagery, mapping areas and
+OpenStreetMap data to support visualisation, mapping progress monitoring
+and geospatial analysis.
 
-An interactive web map of the **Bali / Sanur end-to-end mapping exercise** - a HOT
-(Humanitarian OpenStreetMap Team) workflow run over one week in Sanur, Bali, for
-**BPBD tsunami-evacuation planning**. It brings the whole pipeline onto one map:
+## 🌍 Live map
 
-1. **Fly** - community drones capture 5 cm imagery.
-2. **Publish** - imagery is uploaded to OpenAerialMap.
-3. **Map** - buildings and roads are traced into OpenStreetMap (AI-assisted + a mapathon).
-4. **Collect** - field teams log critical infrastructure with ChatMap.
-5. **Plan** - the data feeds evacuation planning in Field-TM.
+**Portal:** [Ndirande E2E Mapping
+Portal](https://michaelosunga.github.io/blantyre-ndirande-e2e-map/)
 
-[![Sanur E2E map](docs/preview.jpg)](https://cgiovando.github.io/bali-sanur-e2e-map/)
+**Project location:** Ndirande, Blantyre, Malawi
 
-> The map data **refreshes itself automatically**: a scheduled GitHub Action
-> re-bakes a rolling 7-day window of OSM edits, the latest OpenAerialMap imagery,
-> and ChatMap field points every week (and on demand), then commits and
-> redeploys - no manual updates needed.
+**HOT Portal plan:** [Ndirande E2E Mapping
+Plan](https://portal.hotosm.org/en/plan/f302da17-95ef-4e13-ba03-7b670e5d170f)
 
-## Layers
+## Project overview
 
-| Layer | Source | Notes |
-| --- | --- | --- |
-| Drone imagery (5 cm) | [OpenAerialMap](https://openaerialmap.org) via [TiTiler](https://titiler.hotosm.org) | June 2026 captures over Sanur |
-| Recent OSM (7 days) | [OpenStreetMap](https://www.openstreetmap.org) via [Overpass](https://overpass-api.de) | New (red) vs edited (blue) features |
-| ChatMap: infrastructure | [ChatMap](https://chatmap.hotosm.org) | Field points with photos |
-| ChatMap: intersections | ChatMap | Field points |
-| Drone flight areas | [HOT Portal](https://portal.hotosm.org) plan | Drone Tasking Manager AOIs |
-| Satellite basemap | Esri World Imagery | Optional basemap |
+The Ndirande E2E Mapping initiative demonstrates an integrated
+geospatial workflow that combines drone imagery and OpenStreetMap data
+to improve the availability and accessibility of detailed spatial
+information.
 
-The exercise is coordinated through a single
-[HOT Portal plan](https://portal.hotosm.org/en/plan/210951e9-3f1f-492b-91f9-62817b42605e),
-which also links a Tasking Manager mapathon and a Field-TM project.
+The workflow includes:
+
+1.  **Fly** -- Drone imagery acquisition over designated mapping areas.
+2.  **Publish** -- Publication and accessibility of aerial imagery
+    through OpenAerialMap.
+3.  **Map** -- Digitisation and mapping of buildings, roads and points
+    of interest in OpenStreetMap.
+4.  **Visualise** -- Integration of drone imagery and OpenStreetMap
+    datasets into an interactive web map.
+5.  **Use** -- Making geospatial data accessible for planning, analysis
+    and decision-making.
+
+## Map layers
+
+The portal provides the following map overlays:
+
+  -----------------------------------------------------------------------
+  Layer                   Source                  Description
+  ----------------------- ----------------------- -----------------------
+  Drone imagery           OpenAerialMap / HOTOSM  Aerial imagery covering
+                          TiTiler                 the Ndirande mapping
+                                                  area
+
+  Recent OSM (5,498)      OpenStreetMap /         OpenStreetMap features
+                          Overpass API            extracted across the
+                                                  drone mapping areas
+
+  Drone mapping AOIs      HOT Portal / local      Outlines of designated
+                          GeoJSON                 drone mapping areas
+  -----------------------------------------------------------------------
+
+### Basemaps
+
+Users can switch between: - OpenStreetMap - Esri World Imagery
+
+## Mapping area
+
+The mapping area is defined by **11 drone Area of Interest (AOI)
+polygons**.
+
+The AOIs are used as the spatial boundary for extracting and organising
+OpenStreetMap features.
+
+The approximate geographic extent is:
+
+-   Western longitude: 35.026440
+-   Southern latitude: -15.780556
+-   Eastern longitude: 35.047994
+-   Northern latitude: -15.763192
+
+## OpenStreetMap data
+
+The project uses OpenStreetMap data extracted through the Overpass API.
+
+The current data package reports:
+
+  Dataset                Feature count
+  -------------------- ---------------
+  Total OSM features             5,498
+  Buildings                      5,292
+  Roads                            148
+  Points of interest                65
+
+*Note: The category counts are reported separately by the data
+extraction process and may not sum to the reported total.*
+
+The data is provided in GeoJSON format and organised into separate
+datasets for efficient loading and visualisation.
 
 ## How it works
 
-The page is a static site (MapLibre GL JS, no framework, no build step). It reads
-**baked static data** from `data/` - it never calls the live APIs on page load. A
-build script fetches and normalises everything into GeoJSON + a manifest:
+The application is a static web mapping application built using
+**MapLibre GL JS**. It does not require a front-end framework or a
+separate application build process.
 
+The browser loads pre-generated GeoJSON datasets and a manifest file
+from the `data/` directory. This approach reduces dependency on live API
+requests when visitors open the map.
+
+### Project structure
+
+``` text
+blantyre-ndirande-e2e-map/
+│
+├── index.html
+├── app.js
+├── styles.css
+├── package.json
+├── package-lock.json
+├── README.md
+├── LICENSE
+├── .nojekyll
+│
+├── data/
+│   ├── manifest.json
+│   ├── drone-aois.geojson
+│   ├── buildings.geojson
+│   ├── roads.geojson
+│   ├── pois.geojson
+│   ├── osm-recent.geojson
+│   ├── chatmap-infrastructure.geojson
+│   └── chatmap-intersections.geojson
+│
+├── scripts/
+│   ├── build-data.mjs
+│   └── check-data.mjs
+│
+└── .github/
 ```
-data/
-├── manifest.json                    # layer config, counts, imagery URLs, "last updated"
-├── osm-recent.geojson               # recent OSM, new-vs-edited flagged
-├── chatmap-infrastructure.geojson
-├── chatmap-intersections.geojson
-└── drone-aois.geojson
-```
-
-Baking (instead of live fetching) keeps the map fast, avoids Overpass rate limits,
-and stays up even if a source API is briefly down. A GitHub Action re-bakes the
-data weekly.
-
-> Note: "recent OSM" uses each feature's last-edit time (Overpass `newer:`), so a
-> few features may be older objects that were merely touched in the window.
-> New-vs-edited is inferred from OSM version 1.
 
 ## Run locally
 
-```bash
-npm install
-npm run build:data     # fetch + bake data/ (needs internet; Node 18+)
-npm run check:data     # validate the baked output (also: npm test)
-npm run serve          # serve at http://localhost:8000
+### Requirements
+
+-   Node.js 18 or later
+-   npm
+-   An internet connection for external basemaps and imagery
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/michaelosunga/blantyre-ndirande-e2e-map.git
 ```
 
-Then open <http://localhost:8000>. To refresh the data, re-run `npm run build:data`.
-`check:data` guards against regressions (untagged-node clutter, off-AOI
-mega-relations, malformed manifest) and runs in CI after every rebuild.
+### 2. Navigate to the project directory
 
-## Deploy & automatic data refresh
+``` bash
+cd blantyre-ndirande-e2e-map
+```
 
-The site is hosted on **GitHub Pages** (deploy from `main`, root) at
-<https://cgiovando.github.io/bali-sanur-e2e-map/>.
+### 3. Install dependencies
 
-Data is kept current automatically. The
-[`refresh-data.yml`](.github/workflows/refresh-data.yml) GitHub Action runs:
+``` bash
+npm install
+```
 
-- **on a weekly schedule** (Mondays), and
-- **on demand** (the "Run workflow" button / `workflow_dispatch`).
+### 4. Start the local web server
 
-Each run re-bakes the data (recomputing the rolling 7-day OSM window at build
-time), validates it with `check:data`, and - if anything changed - commits the
-updated `data/` back to `main`, which triggers a fresh Pages deploy. So the
-published map stays up to date with no manual steps. You can also refresh it
-locally any time with `npm run build:data`.
+``` bash
+npm run serve
+```
 
-## Project facts
+Open the application in your browser:
 
-- **~1,260 lines** of source (AI-generated - see
-  [AI-assisted development](#ai-assisted-development)), no framework and no
-  front-end build step:
-  - Front-end app: **~757 lines** (`index.html` 127, `styles.css` 168, `app.js` 462)
-  - Data pipeline + validation: **~454 lines** (`build-data.mjs` 368, `check-data.mjs` 86)
-  - CI workflow: **49 lines**
-- **1 runtime dependency** for the build step (`osmtogeojson`); the map itself
-  loads MapLibre GL JS from a CDN.
-- **0 API keys / secrets** - every data source is public and key-free.
+``` text
+http://localhost:8000
+```
 
-## Alignment with HOT development best practices
+### Data validation
 
-This project follows the open, transparent, reuse-first principles HOT applies
-to its tools:
+To validate the existing GeoJSON datasets and manifest:
 
-- **Open source, open data** - MIT-licensed code; all layers come from open
-  sources (OpenStreetMap, OpenAerialMap, ChatMap, the HOT Portal) and every
-  source is **fully attributed** in the UI and this README, with upstream data
-  licenses preserved (OSM data under ODbL).
-- **Reuse over reinvention** - builds directly on HOT's own stack (MapLibre GL
-  JS, OpenAerialMap + TiTiler, Overpass, ChatMap, the HOT Portal API) rather
-  than re-implementing it.
-- **Reproducible & automated** - a single `npm run build:data` regenerates all
-  data deterministically; CI re-bakes, validates, and redeploys on a schedule.
-- **Resilient** - data is baked to static files so the live map never depends
-  on a third-party API being up at page-load time, and never risks Overpass
-  rate limits for visitors; the build retries mirrors and bounds every request
-  with a timeout.
-- **Accessible & lightweight** - semantic HTML, keyboard-operable controls,
-  ARIA labels, sufficient colour contrast, a clear legend, and a
-  mobile-responsive layout; the whole front end is a few static files.
-- **Secure** - no secrets in the repo; user-facing values from upstream APIs are
-  escaped / inserted as text, not raw HTML.
-- **Reviewed** - the code was cross-model reviewed and the findings addressed
-  before publishing (see the commit history).
+``` bash
+npm run check:data
+```
 
-## AI-assisted development
+The data extraction script is available for rebuilding datasets:
 
-> This was a **demonstration / test project**, built almost entirely by AI.
+``` bash
+npm run build:data
+```
 
-- **[Claude Code](https://claude.ai/claude-code)** (Anthropic) generated essentially all of the code, architecture, and documentation.
-- The maintainer **verified the app's functionality** (layers, popups, imagery, responsiveness) in the browser and approved the overall approach - but did **not** perform a line-by-line human code review.
-- The code was **cross-model reviewed by AI** (a second model reviewing Claude's output), and those findings were addressed before publishing - see the commit history.
+**Important:** Review the imagery configuration in `data/manifest.json`
+after rebuilding. The Ndirande imagery configuration should be preserved
+and verified before publishing updated data.
 
-Treat it accordingly: it works and is a useful reference, but it has not had a human code audit.
+## Deployment
 
-This disclosure follows emerging best practices for transparency in AI-assisted software development.
+The portal is designed for hosting through **GitHub Pages**.
+
+Repository:
+
+<https://github.com/michaelosunga/blantyre-ndirande-e2e-map>
+
+Deployment configuration:
+
+-   Hosting: GitHub Pages
+-   Branch: `main`
+-   Directory: `/ (root)`
+
+Once GitHub Pages is enabled, the portal is accessible at:
+
+<https://michaelosunga.github.io/blantyre-ndirande-e2e-map/>
+
+The application reads static data committed to the repository. Data
+updates can be generated locally, validated and committed to GitHub for
+redeployment.
+
+## Technology stack
+
+  Technology       Purpose
+  ---------------- -----------------------------------------
+  MapLibre GL JS   Interactive web mapping
+  GeoJSON          Spatial data storage and exchange
+  OpenStreetMap    Buildings, roads and points of interest
+  Overpass API     OpenStreetMap data extraction
+  OpenAerialMap    Drone imagery discovery and access
+  HOTOSM TiTiler   Raster imagery tile delivery
+  GitHub           Source code version control
+  GitHub Pages     Static web hosting
+  Node.js          Data processing and validation
+
+## Data sources and attribution
+
+The portal uses data and services from the following sources:
+
+-   [OpenStreetMap](https://www.openstreetmap.org/) -- © OpenStreetMap
+    contributors, licensed under the Open Database License (ODbL).
+-   [OpenAerialMap](https://openaerialmap.org/) -- Open aerial imagery.
+-   [HOTOSM](https://www.hotosm.org/) -- Open mapping tools, services
+    and project coordination.
+-   [HOT Portal](https://portal.hotosm.org/) -- Mapping project
+    reference and drone mapping areas.
+-   [Overpass API](https://overpass-api.de/) -- OpenStreetMap data
+    querying.
+-   [Esri World Imagery](https://www.arcgis.com/) -- Satellite imagery
+    basemap.
+
+Imagery and third-party datasets remain subject to their respective
+licensing and attribution requirements.
+
+## Open source
+
+This project is maintained as an open geospatial mapping resource. The
+source code is available through the GitHub repository.
+
+Contributions, reuse and further development are welcome, subject to the
+applicable data and software licences.
 
 ## License
 
-[MIT](LICENSE). Map data and imagery remain under their respective licenses:
-OpenStreetMap data &copy; OpenStreetMap contributors (ODbL); imagery &copy;
-OpenAerialMap / HOTOSM and Esri; field data via ChatMap / HOTOSM.
+The application source code is distributed under the MIT License.
+OpenStreetMap data, aerial imagery and other third-party datasets remain
+subject to their respective licences and terms of use.
